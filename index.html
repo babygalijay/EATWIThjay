@@ -508,6 +508,22 @@
 </div>
 </section>
 
+<script>
+  document.getElementById("toggleFoodMenu1").addEventListener("click", function () {
+    const moreMenu = document.getElementById("moreMenu");
+    const isHidden = moreMenu.classList.contains("d-none");
+
+    if (isHidden) {
+      moreMenu.classList.remove("d-none"); // Show hidden items
+      this.textContent = "View Less"; // Change button text
+    } else {
+      moreMenu.classList.add("d-none"); // Hide again
+      this.textContent = "View More"; // Reset text
+    }
+  });
+</script>
+
+
 <!-- Drinks Section -->
 
 <section id="drinks" class="py-5 bg-light">
@@ -585,7 +601,7 @@
 
 
       <!-- Hidden (extra drinks) -->
-      <div class="col-md-3 d-none">
+      <div class="drinks-list col-md-3 d-none">
   <div class="card shadow-sm">
     <img src="https://res.cloudinary.com/dkoeutxie/image/upload/v1756748956/fresh-fruit-juice_hhkqwe.jpg" class="card-img-top" height="300px" alt="Juice">
     <div class="card-body text-center">
@@ -626,6 +642,30 @@
     </div>
   </div>
 </section>
+<script>
+  document.getElementById("toggleDrinks").addEventListener("click", function () {
+    const hiddenDrinks = document.querySelectorAll("#drinks-list .col-md-3.d-none");
+    const isHidden = hiddenDrinks.length > 0; // Check if there are hidden drinks
+
+    // Show or hide items
+    document.querySelectorAll("#drinks-list .col-md-3").forEach(item => {
+      if (isHidden) {
+        item.classList.remove("d-none"); // Show all drinks
+      } else if (!item.closest("#drinks-list .col-md-3:nth-child(-n+4)")) {
+        // Hide only the ones after the first 4
+        if (item.querySelector("h5").innerText !== "Zobo" &&
+            item.querySelector("h5").innerText !== "Chapman" &&
+            item.querySelector("h5").innerText !== "Fruit Smooothie" &&
+            item.querySelector("h5").innerText !== "Tigernut Drink") {
+          item.classList.add("d-none");
+        }
+      }
+    });
+
+    // Change button text
+    this.textContent = isHidden ? "View Less" : "View More";
+  });
+</script>
 
 
 <!-- ORDER SECTION -->
@@ -780,10 +820,31 @@
     </div>
   </div>
 </section>
+<script>
+  document.getElementById("toggleSwallow").addEventListener("click", function () {
+    const hiddenItems = document.querySelectorAll(".extra-swallow.d-none");
+    const allItems = document.querySelectorAll(".extra-swallow");
+    const isHidden = hiddenItems.length > 0; // Check if there are hidden items
+
+    allItems.forEach(item => {
+      if (isHidden) {
+        item.classList.remove("d-none"); // Show all items
+      } else {
+        // Keep only the first 4 visible, hide the rest again
+        if (Array.from(allItems).indexOf(item) > 3) {
+          item.classList.add("d-none");
+        }
+      }
+    });
+
+    // Toggle button text
+    this.textContent = isHidden ? "View Less" : "View More";
+  });
+</script>
+
+
 
      <!-- ===== Food Menu ===== -->
-
-
 <section id="foodmenu-section" class="py-5 bg-light">
   <div class="container">
     <h3 class="text-center mt-5 mb-4">🍲 Our Food Menu</h3>
@@ -858,7 +919,9 @@
 
 
       <!-- Hidden items -->
+
       <div class="col-md-3 d-none extra-food">
+        
   <div class="card shadow-sm h-100 text-center">
     <img src="https://res.cloudinary.com/dkoeutxie/image/upload/v1756743459/ora_swycpc.jpg" class="card-img-top" height="300px" alt="Jollof Rice">
     <div class="card-body text-center">
@@ -872,7 +935,7 @@
       </button>
     </div>
   </div>
-</div>
+  </div>
 
 
      <div class="col-md-3 d-none extra-food">
@@ -1084,6 +1147,23 @@
     </div>
   </div>
 </section>
+<script>
+  document.getElementById("toggleFood2").addEventListener("click", function () {
+    const hiddenItems = document.querySelectorAll(".extra-food"); 
+    const isHidden = hiddenItems[0].classList.contains("d-none"); 
+
+    hiddenItems.forEach(item => {
+      if (isHidden) {
+        item.classList.remove("d-none"); // Show items
+      } else {
+        item.classList.add("d-none"); // Hide items
+      }
+    });
+
+    // Change button text
+    this.textContent = isHidden ? "View Less" : "View More";
+  });
+</script>
 
 
 
@@ -1249,7 +1329,7 @@
     <!-- Footer Bottom -->
     <div class="row">
       <div class="col text-center">
-        <p class="mb-0">&copy; 2025 EATWITJAY. All rights reserved.</p>
+        <p class="mb-0">&copy; 2025 VICKIE BROWN. All rights reserved.</p>
       </div>
     </div>
   </div>
